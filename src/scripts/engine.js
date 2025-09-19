@@ -25,16 +25,16 @@ function countDown() {
   state.values.currentTime --;
   state.view.timeLeft.textContent = state.values.currentTime;
 
-  if(state.values.currentTime <= 0) {
+  if(state.values.currentTime <= 0 || state.values.livesLeft <= 0) {
     clearInterval(state.actions.countDownTimerId);
     clearInterval(state.actions.timerId);
     alert("Game Over! O seu resultado foi: " + state.values.result);
   }
 }
 
-function playSound(audioName) {
+function playSound(audioName, volume) {
   let audio = new Audio(`./src/sounds/${audioName}.m4a`);
-  audio.volume = 0.2;
+  audio.volume = volume;
   audio.play();
 }
 
@@ -56,7 +56,11 @@ function addListenerHitBox() {
         state.values.result++;
         state.view.score.textContent = state.values.result;
         state.values.hitPosition = null;
-        playSound("hit");
+        playSound("hit", 0.1);
+      } else {
+        state.values.livesLeft--;
+        state.view.lives.textContent = state.values.livesLeft;
+        playSound("lose", 0.8);
       }
     });
   });
